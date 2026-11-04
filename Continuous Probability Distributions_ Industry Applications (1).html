@@ -1,0 +1,983 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Continuous Probability Distributions: Industry Applications</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky top nav; home with module cards; each module is a 6-panel teaching page. */
+:root {
+  --bg: #f3f8ff;
+  color-scheme: light;
+  --surface: #ffffff;
+  --text: #1a2742;
+  --muted: #4f5f7e;
+  --border: #d6e2f5;
+  --primary: #2563d9;
+  --primary-soft: #e2edff;
+  --normal: #1f6fbf;
+  --expo: #bf5416;
+  --clt: #1b8660;
+  --hero-bg: #dbe9ff;
+  --hero-fg: #12264a;
+  --on-accent: #ffffff;
+  --bad: #c2362b;
+  --shadow: 0 1px 2px rgba(20, 30, 60, .06), 0 6px 20px rgba(20, 30, 60, .05);
+  --accent: var(--primary);
+  --radius: 14px;
+  --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.wrap { width: min(1100px, 100%); margin-left: auto; margin-right: auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+
+.skip {
+  position: absolute; left: -999px; top: 8px;
+  background: var(--primary); color: var(--on-accent); padding: 8px 12px; border-radius: 8px; z-index: 100;
+}
+.skip:focus { left: 8px; }
+
+/* Header */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 10px; }
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+.brand-mark {
+  display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px;
+  background: var(--primary); color: var(--on-accent); font-size: 24px; line-height: 1;
+}
+.brand-text { display: flex; flex-direction: column; line-height: 1.2; }
+.brand-text small { color: var(--muted); }
+
+.main-nav { display: flex; gap: 4px; }
+.main-nav a {
+  padding: 8px 14px; border-radius: 999px; text-decoration: none;
+  color: var(--muted); font-weight: 500; font-size: .95rem;
+}
+.main-nav a:hover { background: var(--primary-soft); color: var(--text); }
+.main-nav a.active { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+
+.nav-toggle {
+  display: none; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  padding: 8px 14px; border-radius: 10px; font: inherit; cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .nav-toggle { display: inline-block; }
+  .main-nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%;
+    flex-direction: column; background: var(--surface);
+    border-bottom: 1px solid var(--border); padding: 8px 16px 14px;
+  }
+  .main-nav.open { display: flex; }
+  .main-nav a { border-radius: 10px; }
+}
+
+/* Layout */
+main { padding-block: 28px 56px; outline: none; }
+
+.hero {
+  background: var(--hero-bg); color: var(--hero-fg); border-radius: var(--radius); padding: 40px 32px; box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: clamp(1.6rem, 4vw, 2.3rem); line-height: 1.2; }
+.hero p { margin: 0; max-width: 62ch; opacity: .94; font-size: 1.05rem; }
+
+.section-title { margin: 32px 0 14px; font-size: 1.2rem; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+
+.module-card {
+  display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border); border-top: 5px solid var(--accent);
+  border-radius: var(--radius); padding: 20px; text-decoration: none; color: inherit; box-shadow: var(--shadow);
+  transition: transform .15s ease;
+}
+.module-card:hover { transform: translateY(-3px); }
+.module-card .tag { font-family: var(--font-mono); color: var(--accent); font-weight: 600; font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.module-card h3 { margin: 0; font-size: 1.15rem; }
+.module-card p { margin: 0; color: var(--muted); font-size: .95rem; }
+.module-card .go { margin-top: auto; padding-top: 8px; color: var(--accent); font-weight: 600; }
+
+.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.steps li {
+  counter-increment: s; background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 14px 16px; font-size: .95rem;
+}
+.steps li::before {
+  content: counter(s); display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px;
+  border-radius: 50%; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: .85rem;
+}
+
+/* Module page */
+.module-head { margin-bottom: 20px; }
+.module-head .crumb { color: var(--muted); font-size: .9rem; }
+.module-head .crumb a { color: var(--accent); text-decoration: none; }
+.module-head h1 { margin: 6px 0 6px; font-size: clamp(1.5rem, 3.5vw, 2rem); line-height: 1.25; }
+.module-head .badge {
+  display: inline-block; background: var(--accent); color: var(--on-accent); padding: 2px 12px;
+  border-radius: 999px; font-size: .8rem; font-weight: 600;
+}
+
+.panel {
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; box-shadow: var(--shadow);
+}
+.panel h2 { margin: 0 0 10px; font-size: 1.1rem; display: flex; align-items: center; gap: 8px; }
+.panel h2 .num {
+  display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: var(--on-accent); font-size: .85rem;
+}
+.panel p { margin: 0 0 8px; }
+
+.module-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 900px) {
+  .module-grid { grid-template-columns: 1fr 1fr; }
+  .span-2 { grid-column: 1 / -1; }
+}
+
+/* Inputs */
+.fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; }
+.field label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 4px; }
+.field input, .field select {
+  width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border);
+  background: var(--bg); color: var(--text); font: inherit;
+}
+.field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.field .hint { color: var(--muted); font-size: .82rem; margin-top: 3px; }
+
+/* Formula */
+.formula-list { display: grid; gap: 10px; margin-top: 8px; }
+.formula {
+  background: var(--bg); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+  border-radius: 10px; padding: 10px 14px;
+}
+.formula .eq { font-family: "Cambria Math", "STIX Two Math", Georgia, "Times New Roman", serif; font-size: 1.15rem; overflow-x: auto; white-space: nowrap; }
+.formula .what { color: var(--muted); font-size: .88rem; margin-top: 2px; }
+
+.symbols { margin: 12px 0 0; padding-left: 18px; color: var(--muted); font-size: .9rem; }
+
+/* Calculation */
+.btn {
+  display: inline-block; border: 0; cursor: pointer; font: inherit; font-weight: 600;
+  background: var(--accent); color: var(--on-accent); padding: 10px 20px; border-radius: 10px;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.secondary { background: var(--primary-soft); color: var(--text); margin-left: 8px; }
+
+.results { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+.result {
+  background: var(--bg); border: 1px dashed var(--border); border-radius: 10px; padding: 12px 14px;
+}
+.result .label { font-family: var(--font-mono); color: var(--muted); font-size: .78rem; }
+.result .value { font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+
+.notice {
+  margin-top: 14px; padding: 10px 14px; border-radius: 10px;
+  background: var(--primary-soft); font-size: .9rem; display: none;
+}
+.notice.show { display: block; }
+
+/* Chart */
+.chart-box { position: relative; }
+.chart-box canvas { width: 100%; height: 300px; display: block; border-radius: 10px; background: var(--bg); border: 1px solid var(--border); }
+
+/* Interpretation */
+.interpret { background: var(--bg); border-left: 4px solid var(--accent); border-radius: 10px; padding: 12px 16px; }
+.interpret .placeholder { color: var(--muted); }
+.takeaways { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: .92rem; }
+
+.pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.pager a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
+.site-footer { border-top: 1px solid var(--border); padding-block: 18px; color: var(--muted); font-size: .88rem; }
+.site-footer p { margin: 0; }
+
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 60; background: var(--surface); }
+h1, h2, h3 { text-wrap: balance; }
+.result .value { font-variant-numeric: tabular-nums; }
+.main-nav a:focus-visible, .btn:focus-visible, .nav-toggle:focus-visible, .module-card:focus-visible, .brand:focus-visible, .pager a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .module-card { transition: none; } html { scroll-behavior: auto; } }
+
+
+.result .sub { color: var(--muted); font-size: .8rem; min-height: 1.2em; }
+.result.done { border-style: solid; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 12px; font-size: .9rem; }
+.legend:empty { display: none; }
+.legend .sw { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+.interpret .qa { margin: 0 0 12px; padding-left: 20px; }
+.interpret .qa li { margin-bottom: 6px; }
+.interpret p { margin: 8px 0 0; }
+.interpret .working { margin: 6px 0 0; padding-left: 18px; font-family: var(--font-mono); font-size: .84rem; color: var(--muted); }
+.interpret .working li { margin-bottom: 4px; overflow-wrap: anywhere; }
+.notice.error { background: var(--surface); border: 1px solid var(--bad); color: var(--bad); }
+
+/* ---- Light theme: clear, tactile buttons ---- */
+.site-header { box-shadow: 0 1px 0 var(--border); }
+.panel { border-color: var(--border); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 46px; padding: 10px 22px; border-radius: 12px; border: 0;
+  font-size: 1rem; font-weight: 600; cursor: pointer; touch-action: manipulation;
+  color: var(--on-accent); background: var(--accent);
+  box-shadow: 0 4px 0 #1b3f93;
+  box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 62%, #000);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn:hover { transform: translateY(-1px); filter: none; box-shadow: 0 5px 0 color-mix(in srgb, var(--accent) 62%, #000); }
+.btn:active { transform: translateY(3px) scale(.96); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 62%, #000); }
+.btn.secondary { margin-left: 0; background: var(--surface); color: var(--text); border: 2px solid var(--border); box-shadow: 0 4px 0 var(--border); }
+.btn.secondary:hover { box-shadow: 0 5px 0 var(--border); }
+.btn.secondary:active { box-shadow: 0 1px 0 var(--border); }
+.btn .ico { font-size: .9em; }
+.btn-row { display: flex; flex-wrap: wrap; gap: 14px; }
+
+.main-nav a { border: 1.5px solid transparent; transition: transform .12s ease, background .12s ease; }
+.main-nav a:hover { border-color: var(--border); transform: translateY(-1px); }
+.main-nav a:active { transform: scale(.94); }
+.main-nav a.active { border-color: color-mix(in srgb, var(--primary) 30%, transparent); }
+.nav-toggle { font-weight: 600; box-shadow: 0 3px 0 var(--border); transition: transform .12s ease, box-shadow .12s ease; }
+.nav-toggle:active { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 var(--border); }
+
+.module-card { transition: transform .15s ease, box-shadow .15s ease; }
+.module-card:hover { box-shadow: 0 10px 28px rgba(37, 99, 217, .14); }
+.module-card:active { transform: scale(.97); }
+.module-card .go {
+  align-self: flex-start; margin-top: auto; padding: 8px 16px; border-radius: 999px;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: .92rem;
+}
+
+.pager a {
+  display: inline-flex; align-items: center; padding: 10px 18px; border-radius: 12px;
+  border: 2px solid var(--border); background: var(--surface); color: var(--text);
+  box-shadow: 0 3px 0 var(--border); transition: transform .12s ease, box-shadow .12s ease;
+}
+.pager a:hover { transform: translateY(-1px); }
+.pager a:active { transform: translateY(2px) scale(.96); box-shadow: 0 1px 0 var(--border); }
+
+@keyframes pop { 0% { transform: scale(1); } 35% { transform: scale(.92); } 70% { transform: scale(1.07); } 100% { transform: scale(1); } }
+.pop { animation: pop .32s ease-out; }
+
+@media (prefers-reduced-motion: reduce) {
+  .pop { animation: none; }
+  .btn, .main-nav a, .nav-toggle, .module-card, .pager a { transition: none; }
+  .btn:hover, .btn:active, .main-nav a:hover, .main-nav a:active, .module-card:active, .pager a:hover, .pager a:active, .nav-toggle:active { transform: none; }
+}
+</style>
+<header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="brand-mark" aria-hidden="true">∿</span>
+        <span class="brand-text">
+          <strong>Continuous Distributions</strong>
+          <small>Industry Applications</small>
+        </span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">Menu</button>
+      <nav id="mainNav" class="main-nav" aria-label="Main">
+        <a href="#home" data-route="home">Home</a>
+        <a href="#normal" data-route="normal">Normal</a>
+        <a href="#exponential" data-route="exponential">Exponential</a>
+        <a href="#clt" data-route="clt">Central Limit Theorem</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="app" class="wrap" tabindex="-1"></main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built for undergraduate AIML students. All examples use simplified, illustrative numbers.</p>
+    </div>
+  </footer>
+<script>
+/* Continuous Probability Distributions: Industry Applications
+   Layout and navigation only. Calculations and live charts come in the next step. */
+
+(function () {
+  "use strict";
+
+  /* ---------- Maths helpers (no libraries) ---------- */
+
+  function erfc(x) {
+    if (x < 0) return 2 - erfc(-x);
+    if (x < 3) {
+      let sum = 0, term = x;
+      for (let n = 0; n < 120; n++) {
+        sum += term / (2 * n + 1);
+        term *= (-x * x) / (n + 1);
+      }
+      return 1 - (2 / Math.sqrt(Math.PI)) * sum;
+    }
+    let f = x;
+    for (let k = 60; k >= 1; k--) f = x + (k / 2) / f;
+    return Math.exp(-x * x) / (Math.sqrt(Math.PI) * f);
+  }
+  function normalCdf(z) { return 0.5 * erfc(-z / Math.SQRT2); }
+
+  function fmtProb(p) { return p === 0 ? "0" : p >= 0.0001 ? p.toFixed(4) : p.toExponential(2); }
+  function fmtProb5(p) { return p === 0 ? "0" : p >= 0.00001 ? p.toFixed(5) : p.toExponential(2); }
+  function fmtPct(p) { const x = p * 100; return (x === 0 ? "0" : x >= 0.01 ? x.toFixed(2) : x.toExponential(2)) + "%"; }
+
+  /* ---------- Module content ---------- */
+
+  const MODULES = [
+    {
+      id: "normal",
+      color: "var(--normal)",
+      tag: "Module 1",
+      title: "Normal Distribution",
+      industry: "Manufacturing Quality Control",
+      summary: "Find the share of drive shafts that pass or fail the diameter limits.",
+      problem:
+        "A factory makes drive shafts that should be 10 mm across. Small machine variations make the diameters follow a bell-shaped (normal) pattern with a mean of 10 mm and a standard deviation of 0.05 mm. " +
+        "A shaft is accepted only if its diameter is between 9.90 mm and 10.10 mm. Questions: what is the probability that a shaft is within the limits, below the lower limit, or above the upper limit, and what percentage of production is expected to be defective?",
+      inputs: [
+        { id: "mu", label: "Mean diameter, μ (mm)", value: 10, step: 0.01, hint: "The target or average shaft diameter." },
+        { id: "sigma", label: "Std. deviation, σ (mm)", value: 0.05, step: 0.01, hint: "How much diameters vary. Smaller is better." },
+        { id: "lsl", label: "Lower limit (mm)", value: 9.9, step: 0.01, hint: "Shafts thinner than this are rejected." },
+        { id: "usl", label: "Upper limit (mm)", value: 10.1, step: 0.01, hint: "Shafts thicker than this are rejected." },
+      ],
+      formulas: [
+        { eq: "f(x) = 1 / (σ√(2π)) · e<sup>−(x−μ)² / (2σ²)</sup>", what: "The bell curve (probability density function)." },
+        { eq: "z = (x − μ) / σ", what: "Z-score: how many standard deviations x is from the mean." },
+        { eq: "P(a &lt; X &lt; b) = Φ(z<sub>b</sub>) − Φ(z<sub>a</sub>)", what: "Probability of landing between two limits, using the standard normal CDF Φ." },
+      ],
+      symbols: ["μ (mu): average value", "σ (sigma): standard deviation, the typical spread", "Φ: cumulative probability of the standard normal curve"],
+      results: ["P(within limits)", "P(below lower limit)", "P(above upper limit)", "Expected % defective", "Z-score (lower)", "Z-score (upper)"],
+      calcLabel: "Calculate probabilities",
+      chartTitle: "Shaft diameter distribution",
+      chartHint: "The bell curve will appear here with the accepted region shaded between the two limits.",
+      interpretation: "Enter valid values above and the answers to all four questions appear here.",
+      takeaways: [
+        "About 68% of values lie within 1σ of the mean, 95% within 2σ, and 99.7% within 3σ.",
+        "Reducing σ makes the curve narrower, so more shafts pass.",
+        "Moving the mean away from the middle of the limits makes one tail bigger than the other.",
+      ],
+      compute(v) {
+        const { mu, sigma, lsl, usl } = v;
+        if ([mu, sigma, lsl, usl].some((x) => !isFinite(x))) return { error: "Enter a number in every box." };
+        if (sigma <= 0) return { error: "The standard deviation must be greater than 0." };
+        if (lsl >= usl) return { error: "The lower limit must be smaller than the upper limit." };
+
+        const zL = (lsl - mu) / sigma;
+        const zU = (usl - mu) / sigma;
+        const cdfL = normalCdf(zL);
+        const cdfU = normalCdf(zU);
+        const pBelow = cdfL;
+        const pAbove = normalCdf(-zU);
+        const pBetween = Math.max(0, cdfU - cdfL);
+        const pDefect = pBelow + pAbove;
+
+        const dec = Math.min(4, Math.max(2, Math.ceil(-Math.log10(sigma))));
+        const mm = (x) => x.toFixed(dec);
+        const sgn = (z) => (z < 0 ? "−" : "") + Math.abs(z).toFixed(2);
+        const sig = String(+sigma.toPrecision(6));
+        const per10k = Math.round(pDefect * 10000);
+        const per10kText = per10k === 0 && pDefect > 0 ? "fewer than 1 in every 10,000 shafts" : `about ${per10k.toLocaleString("en-US")} in every 10,000 shafts`;
+
+        const sideL = zL < 0 ? "below" : "above";
+        const sideU = zU > 0 ? "above" : "below";
+        const centred = Math.abs(zL + zU) < 1e-9;
+        let advice;
+        if (pDefect <= 0.0027) {
+          advice = "This defect rate is at or below 0.27%, the level reached when both limits are 3 standard deviations from the mean, so the process is considered capable.";
+        } else {
+          const half = Math.min(mu - lsl, usl - mu);
+          advice =
+            "This is higher than the 0.27% you would get with limits 3 standard deviations away. " +
+            (half > 0
+              ? `To reach that level with the mean where it is, σ would need to be about ${(half / 3).toFixed(4)} mm or less.`
+              : "The mean lies outside the limits, so the process needs re-centring first.");
+        }
+
+        const html =
+          `<ol class="qa">
+            <li><strong>Diameter between ${mm(lsl)} mm and ${mm(usl)} mm:</strong> P = ${fmtProb(pBetween)} (${fmtPct(pBetween)})</li>
+            <li><strong>Diameter below ${mm(lsl)} mm:</strong> P = ${fmtProb(pBelow)} (${fmtPct(pBelow)})</li>
+            <li><strong>Diameter above ${mm(usl)} mm:</strong> P = ${fmtProb(pAbove)} (${fmtPct(pAbove)})</li>
+            <li><strong>Expected defective products:</strong> ${fmtPct(pDefect)}, ${per10kText}</li>
+          </ol>
+          <p><strong>In simple words:</strong> out of every 100 shafts made, about ${(pBetween * 100).toFixed(1)} are accepted and about ${(pDefect * 100).toFixed(1)} are rejected. ` +
+          `The lower limit is ${Math.abs(zL).toFixed(2)} standard deviations ${sideL} the mean and the upper limit is ${Math.abs(zU).toFixed(2)} standard deviations ${sideU} the mean. ` +
+          (centred ? "The limits sit equally far from the mean, so the two tails are equal. " : "The limits are not equally far from the mean, so one tail is bigger and the process is off-centre. ") +
+          `${advice}</p>
+          <p><strong>Working:</strong></p>
+          <ul class="working">
+            <li>z lower = (${mm(lsl)} − ${mm(mu)}) / ${sig} = ${sgn(zL)}; z upper = (${mm(usl)} − ${mm(mu)}) / ${sig} = ${sgn(zU)}</li>
+            <li>P(within) = Φ(${sgn(zU)}) − Φ(${sgn(zL)}) = ${fmtProb5(cdfU)} − ${fmtProb5(cdfL)} = ${fmtProb5(pBetween)}</li>
+            <li>P(below) = Φ(${sgn(zL)}) = ${fmtProb5(pBelow)}</li>
+            <li>P(above) = 1 − Φ(${sgn(zU)}) = ${fmtProb5(pAbove)}</li>
+            <li>Defective = P(below) + P(above) = ${fmtProb5(pBelow)} + ${fmtProb5(pAbove)} = ${fmtProb5(pDefect)} → ${fmtPct(pDefect)}</li>
+          </ul>`;
+
+        const sw = (c) => `<span class="sw" style="background:var(${c})"></span>`;
+        const legend =
+          `<span>${sw("--bad")}Below lower limit: ${fmtPct(pBelow)}</span>` +
+          `<span>${sw("--normal")}Within limits: ${fmtPct(pBetween)}</span>` +
+          `<span>${sw("--bad")}Above upper limit: ${fmtPct(pAbove)}</span>`;
+
+        return {
+          mu, sigma, lsl, usl, dec, html, legend,
+          alt: `Bell curve of shaft diameter with mean ${mm(mu)} mm. ${fmtPct(pBetween)} of shafts fall between ${mm(lsl)} and ${mm(usl)} mm.`,
+          cards: [
+            { value: fmtProb(pBetween), sub: fmtPct(pBetween) },
+            { value: fmtProb(pBelow), sub: fmtPct(pBelow) },
+            { value: fmtProb(pAbove), sub: fmtPct(pAbove) },
+            { value: fmtPct(pDefect), sub: per10kText.replace(" in every 10,000 shafts", " per 10,000") },
+            { value: sgn(zL), sub: `limit ${mm(lsl)} mm` },
+            { value: sgn(zU), sub: `limit ${mm(usl)} mm` },
+          ],
+        };
+      },
+    },
+    {
+      id: "exponential",
+      color: "var(--expo)",
+      tag: "Module 2",
+      title: "Exponential Distribution",
+      industry: "Cloud Request Inter-arrival Time",
+      summary: "Model the waiting time between requests hitting a cloud server.",
+      problem:
+        "A web service receives requests at random moments, on average a fixed number every second. Engineers want to know how long they wait between one request and the next, " +
+        "to size servers and set timeouts. Question: what is the chance the next request arrives within a given time?",
+      inputs: [
+        { id: "rate", label: "Arrival rate, λ (requests/sec)", value: 5, step: 0.5, hint: "Average number of requests per second." },
+        { id: "t", label: "Time window, t (sec)", value: 0.5, step: 0.1, hint: "How long we are willing to wait." },
+        { id: "t2", label: "Second time (sec, optional)", value: 1, step: 0.1, hint: "Used to compare probability between two times." },
+      ],
+      formulas: [
+        { eq: "f(x) = λ · e<sup>−λx</sup>,  x ≥ 0", what: "Density of the waiting time between events." },
+        { eq: "P(X ≤ t) = 1 − e<sup>−λt</sup>", what: "Chance the next request arrives within t seconds." },
+        { eq: "E[X] = 1 / λ", what: "Average waiting time between requests." },
+      ],
+      symbols: ["λ (lambda): average events per unit time", "t: the time we are asking about", "e: Euler's number, about 2.718"],
+      results: ["Mean wait (sec)", "P(arrive ≤ t)", "P(wait > t)", "Median wait (sec)"],
+      calcLabel: "Calculate probabilities",
+      chartTitle: "Inter-arrival time distribution",
+      chartHint: "The decaying exponential curve will appear here with the area up to t shaded.",
+      interpretation:
+        "After you run the calculation, this box will translate the numbers into plain language, such as how often requests arrive back-to-back and what that means for server capacity.",
+      takeaways: [
+        "Short gaps are the most likely; long gaps are rare but possible.",
+        "The distribution is memoryless: having already waited does not change the remaining wait.",
+      ],
+    },
+    {
+      id: "clt",
+      color: "var(--clt)",
+      tag: "Module 3",
+      title: "Central Limit Theorem",
+      industry: "Warehouse Processing Time",
+      summary: "See why averages of skewed data still look bell-shaped.",
+      problem:
+        "Packing a single parcel in a warehouse takes a skewed amount of time: most are quick, a few take very long. Managers care about the average time over a batch of parcels, not one parcel. " +
+        "Question: how does the average behave as the batch size grows, and how likely is a batch average to exceed a target?",
+      inputs: [
+        { id: "popMean", label: "Mean time per parcel, μ (min)", value: 4, step: 0.5, hint: "Average processing time of one parcel." },
+        { id: "popSd", label: "Std. deviation, σ (min)", value: 3, step: 0.5, hint: "Spread of single-parcel times." },
+        { id: "n", label: "Batch size, n", value: 30, step: 1, hint: "Parcels in each sample." },
+        { id: "sims", label: "Number of simulated batches", value: 1000, step: 100, hint: "More batches give a smoother picture." },
+        { id: "shape", label: "Parcel time shape", type: "select", options: ["Right-skewed (exponential)", "Uniform", "Two-peaked (bimodal)"], hint: "The shape of the original data." },
+        { id: "target", label: "Target batch average (min)", value: 4.5, step: 0.1, hint: "Used to find P(batch average > target)." },
+      ],
+      formulas: [
+        { eq: "X̄ ≈ Normal( μ, σ² / n )", what: "For large n, the sample mean is roughly normal whatever the original shape." },
+        { eq: "SE = σ / √n", what: "Standard error: the spread of the sample mean." },
+        { eq: "z = (x̄ − μ) / (σ / √n)", what: "Z-score of a batch average." },
+      ],
+      symbols: ["x̄ (x-bar): the average of one batch", "n: number of items per batch", "SE: standard error, shrinks as n grows"],
+      results: ["Standard error", "Mean of batch averages", "Z-score of target", "P(average > target)"],
+      calcLabel: "Run simulation",
+      chartTitle: "Single parcel times vs. distribution of batch averages",
+      chartHint: "Two histograms will appear here: the original skewed data and the bell-shaped batch averages.",
+      interpretation:
+        "After you run the simulation, this box will explain how the batch averages cluster around μ, how increasing n tightens the spread, and what that means for planning staffing.",
+      takeaways: [
+        "Individual times can be very skewed, yet their averages look bell-shaped.",
+        "Doubling n does not halve the spread; the standard error falls by a factor of √2.",
+      ],
+    },
+  ];
+
+  /* ---------- Helpers ---------- */
+
+  const app = document.getElementById("app");
+  const nav = document.getElementById("mainNav");
+  const navToggle = document.getElementById("navToggle");
+
+  function el(html) {
+    const t = document.createElement("template");
+    t.innerHTML = html.trim();
+    return t.content.firstElementChild;
+  }
+
+  function fieldHtml(modId, f) {
+    const id = `${modId}-${f.id}`;
+    const control =
+      f.type === "select"
+        ? `<select id="${id}">${f.options.map((o) => `<option>${o}</option>`).join("")}</select>`
+        : `<input id="${id}" type="number" value="${f.value}" step="${f.step}" />`;
+    return `<div class="field"><label for="${id}">${f.label}</label>${control}<div class="hint">${f.hint}</div></div>`;
+  }
+
+  /* ---------- Pages ---------- */
+
+  function homePage() {
+    return el(`
+      <div>
+        <section class="hero">
+          <h1>Continuous Probability Distributions: Industry Applications</h1>
+          <p>Learn three key ideas from probability by solving realistic problems from manufacturing, cloud computing and logistics. Change the inputs, watch the charts respond, and read what the numbers mean.</p>
+        </section>
+
+        <h2 class="section-title">Choose a module</h2>
+        <div class="card-grid">
+          ${MODULES.map(
+            (m) => `
+            <a class="module-card" href="#${m.id}" style="--accent:${m.color}">
+              <span class="tag">${m.tag}</span>
+              <h3>${m.title}</h3>
+              <strong>${m.industry}</strong>
+              <p>${m.summary}</p>
+              <span class="go">Open module <span aria-hidden="true">→</span></span>
+            </a>`
+          ).join("")}
+        </div>
+
+        <h2 class="section-title">How each module works</h2>
+        <ol class="steps">
+          <li>Read the real-world problem.</li>
+          <li>Set the input parameters.</li>
+          <li>Study the formula in simple terms.</li>
+          <li>Run the calculation.</li>
+          <li>Explore the chart and read the interpretation.</li>
+        </ol>
+      </div>`);
+  }
+
+  function modulePage(m, index) {
+    const prev = MODULES[index - 1];
+    const next = MODULES[index + 1];
+    const page = el(`
+      <div style="--accent:${m.color}">
+        <div class="module-head">
+          <div class="crumb"><a href="#home">Home</a> / ${m.title}</div>
+          <h1>${m.title} — ${m.industry}</h1>
+          <span class="badge">${m.tag}</span>
+        </div>
+
+        <div class="module-grid">
+          <section class="panel span-2" aria-labelledby="${m.id}-h1">
+            <h2 id="${m.id}-h1"><span class="num">1</span> Industry problem</h2>
+            <p>${m.problem}</p>
+          </section>
+
+          <section class="panel" aria-labelledby="${m.id}-h2">
+            <h2 id="${m.id}-h2"><span class="num">2</span> Input parameters</h2>
+            <form class="fields" id="${m.id}-form" onsubmit="return false">
+              ${m.inputs.map((f) => fieldHtml(m.id, f)).join("")}
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="${m.id}-h3">
+            <h2 id="${m.id}-h3"><span class="num">3</span> Mathematical formula</h2>
+            <div class="formula-list">
+              ${m.formulas
+                .map((f) => `<div class="formula"><div class="eq">${f.eq}</div><div class="what">${f.what}</div></div>`)
+                .join("")}
+            </div>
+            <ul class="symbols">${m.symbols.map((s) => `<li>${s}</li>`).join("")}</ul>
+          </section>
+
+          <section class="panel span-2" aria-labelledby="${m.id}-h4">
+            <h2 id="${m.id}-h4"><span class="num">4</span> Interactive calculation</h2>
+            <div class="btn-row">
+              <button class="btn" id="${m.id}-calc" type="button"><span class="ico" aria-hidden="true">▶</span>${m.calcLabel}</button>
+              <button class="btn secondary" id="${m.id}-reset" type="button"><span class="ico" aria-hidden="true">↺</span>Reset to example values</button>
+            </div>
+            <div class="results" id="${m.id}-results">
+              ${m.results
+                .map((r) => `<div class="result"><div class="label">${r}</div><div class="value">—</div><div class="sub"></div></div>`)
+                .join("")}
+            </div>
+            <div class="notice" id="${m.id}-notice" role="status">
+              Layout preview: the calculation for this module is not connected yet and will be added in the next step.
+            </div>
+          </section>
+
+          <section class="panel span-2" aria-labelledby="${m.id}-h5">
+            <h2 id="${m.id}-h5"><span class="num">5</span> Dynamic visualization</h2>
+            <div class="chart-box">
+              <canvas id="${m.id}-chart" role="img" aria-label="${m.chartTitle} (placeholder)"></canvas>
+            </div>
+            <div class="legend" id="${m.id}-legend"></div>
+          </section>
+
+          <section class="panel span-2" aria-labelledby="${m.id}-h6">
+            <h2 id="${m.id}-h6"><span class="num">6</span> Interpretation of results</h2>
+            <div class="interpret" id="${m.id}-interpret"><span class="placeholder">${m.interpretation}</span></div>
+            <ul class="takeaways">${m.takeaways.map((t) => `<li>${t}</li>`).join("")}</ul>
+          </section>
+        </div>
+
+        <div class="pager">
+          ${prev ? `<a href="#${prev.id}">← ${prev.title}</a>` : `<a href="#home">← Home</a>`}
+          ${next ? `<a href="#${next.id}">${next.title} →</a>` : `<a href="#home">Back to Home →</a>`}
+        </div>
+      </div>`);
+
+    // Wire up placeholder behaviour
+    const defaults = {};
+    m.inputs.forEach((f) => (defaults[f.id] = f.type === "select" ? f.options[0] : f.value));
+
+    page.querySelector(`#${m.id}-calc`).addEventListener("click", () => {
+      if (m.compute) runModule(m);
+      else page.querySelector(`#${m.id}-notice`).classList.add("show");
+    });
+    if (m.compute) page.querySelector(`#${m.id}-form`).addEventListener("input", () => runModule(m));
+    page.querySelector(`#${m.id}-reset`).addEventListener("click", () => {
+      m.inputs.forEach((f) => (page.querySelector(`#${m.id}-${f.id}`).value = defaults[f.id]));
+      page.querySelector(`#${m.id}-notice`).classList.remove("show");
+      if (m.compute) runModule(m);
+    });
+
+    return page;
+  }
+
+  /* ---------- Placeholder chart frame ---------- */
+
+  function drawPlaceholder(canvas, m) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const styles = getComputedStyle(document.body);
+    const muted = styles.getPropertyValue("--muted").trim() || "#888";
+    const border = styles.getPropertyValue("--border").trim() || "#ccc";
+    const accent = getComputedStyle(canvas.closest("[style]")).getPropertyValue("--accent");
+    const accentColor = accent ? resolveColor(accent.trim()) : "#3856d6";
+
+    const pad = { l: 48, r: 20, t: 36, b: 36 };
+    ctx.clearRect(0, 0, w, h);
+
+    // title
+    ctx.fillStyle = muted;
+    ctx.font = "600 14px system-ui, sans-serif";
+    ctx.textAlign = "left";
+    ctx.fillText(m.chartTitle, pad.l, 22);
+
+    // axes
+    ctx.strokeStyle = border;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, pad.t);
+    ctx.lineTo(pad.l, h - pad.b);
+    ctx.lineTo(w - pad.r, h - pad.b);
+    ctx.stroke();
+
+    // faint dashed sample curve to hint at the layout
+    ctx.setLineDash([6, 6]);
+    ctx.strokeStyle = accentColor;
+    ctx.globalAlpha = 0.35;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    const x0 = pad.l, x1 = w - pad.r, yb = h - pad.b, yt = pad.t + 20;
+    for (let i = 0; i <= 120; i++) {
+      const u = i / 120;
+      const x = x0 + u * (x1 - x0);
+      let v;
+      if (m.id === "exponential") v = Math.exp(-4 * u);
+      else v = Math.exp(-Math.pow((u - 0.5) / 0.16, 2) / 2);
+      const y = yb - v * (yb - yt);
+      i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
+
+    // centered hint
+    ctx.fillStyle = muted;
+    ctx.font = "14px system-ui, sans-serif";
+    ctx.textAlign = "center";
+    wrapText(ctx, m.chartHint, (x0 + x1) / 2, (yb + yt) / 2, Math.min(420, x1 - x0 - 40), 20);
+  }
+
+  function resolveColor(value) {
+    // Resolve "var(--x)" to an actual color string for canvas use
+    const m = /^var\((--[\w-]+)\)$/.exec(value);
+    if (!m) return value;
+    return getComputedStyle(document.documentElement).getPropertyValue(m[1]).trim() || "#3856d6";
+  }
+
+  function wrapText(ctx, text, cx, cy, maxW, lh) {
+    const words = text.split(" ");
+    const lines = [];
+    let line = "";
+    words.forEach((w) => {
+      const test = line ? line + " " + w : w;
+      if (ctx.measureText(test).width > maxW && line) {
+        lines.push(line);
+        line = w;
+      } else line = test;
+    });
+    lines.push(line);
+    const start = cy - ((lines.length - 1) * lh) / 2;
+    lines.forEach((l, i) => ctx.fillText(l, cx, start + i * lh));
+  }
+
+  /* ---------- Running a module and drawing its chart ---------- */
+
+  const state = {};
+
+  function runModule(m) {
+    const vals = {};
+    m.inputs.forEach((f) => {
+      const e = document.getElementById(`${m.id}-${f.id}`);
+      vals[f.id] = f.type === "select" ? e.value : parseFloat(e.value);
+    });
+    const notice = document.getElementById(`${m.id}-notice`);
+    const cards = document.querySelectorAll(`#${m.id}-results .result`);
+    const box = document.getElementById(`${m.id}-interpret`);
+    const legend = document.getElementById(`${m.id}-legend`);
+    const canvas = document.getElementById(`${m.id}-chart`);
+    const out = m.compute(vals);
+
+    if (out.error) {
+      state[m.id] = null;
+      notice.textContent = out.error;
+      notice.classList.add("show", "error");
+      cards.forEach((c) => {
+        c.classList.remove("done");
+        c.querySelector(".value").textContent = "—";
+        c.querySelector(".sub").textContent = "";
+      });
+      box.innerHTML = `<span class="placeholder">${m.interpretation}</span>`;
+      legend.innerHTML = "";
+      canvas.setAttribute("aria-label", `${m.chartTitle} (placeholder)`);
+    } else {
+      state[m.id] = out;
+      notice.classList.remove("show", "error");
+      out.cards.forEach((c, i) => {
+        cards[i].classList.add("done");
+        cards[i].querySelector(".value").textContent = c.value;
+        cards[i].querySelector(".sub").textContent = c.sub;
+      });
+      box.innerHTML = out.html;
+      legend.innerHTML = out.legend;
+      canvas.setAttribute("aria-label", out.alt);
+    }
+    drawChart(canvas, m);
+  }
+
+  function drawChart(canvas, m) {
+    if (!canvas) return;
+    if (m.id === "normal" && state.normal) drawNormal(canvas, state.normal);
+    else drawPlaceholder(canvas, m);
+  }
+
+  function setupCanvas(canvas) {
+    const dpr = window.devicePixelRatio || 1;
+    const w = canvas.clientWidth;
+    const h = canvas.clientHeight;
+    if (!w || !h) return { w: 0, h: 0 };
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    const ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, w, h);
+    return { w, h, ctx };
+  }
+
+  function drawNormal(canvas, r) {
+    const { w, h, ctx } = setupCanvas(canvas);
+    if (!w) return;
+    const cs = getComputedStyle(document.documentElement);
+    const tok = (n) => cs.getPropertyValue(n).trim();
+    const good = tok("--normal"), bad = tok("--bad"), muted = tok("--muted"), line = tok("--border"), ink = tok("--text");
+    const { mu, sigma, lsl, usl, dec } = r;
+
+    const xmin = Math.min(mu - 4 * sigma, lsl - 0.5 * sigma);
+    const xmax = Math.max(mu + 4 * sigma, usl + 0.5 * sigma);
+    const pad = { l: 16, r: 16, t: 34, b: 44 };
+    const X = (x) => pad.l + ((x - xmin) / (xmax - xmin)) * (w - pad.l - pad.r);
+    const peak = 1 / (sigma * Math.sqrt(2 * Math.PI));
+    const pdf = (x) => peak * Math.exp(-0.5 * ((x - mu) / sigma) ** 2);
+    const base = h - pad.b;
+    const Y = (d) => base - (d / peak) * (base - pad.t - 10);
+
+    ctx.font = `12px ${tok("--font-body")}`;
+
+    function shade(a, b, color, alpha) {
+      a = Math.max(a, xmin);
+      b = Math.min(b, xmax);
+      if (b <= a) return;
+      const n = Math.max(2, Math.ceil((X(b) - X(a)) / 2));
+      ctx.beginPath();
+      ctx.moveTo(X(a), Y(0));
+      for (let i = 0; i <= n; i++) {
+        const x = a + ((b - a) * i) / n;
+        ctx.lineTo(X(x), Y(pdf(x)));
+      }
+      ctx.lineTo(X(b), Y(0));
+      ctx.closePath();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.fill();
+      ctx.globalAlpha = 1;
+    }
+    shade(xmin, lsl, bad, 0.6);
+    shade(lsl, usl, good, 0.3);
+    shade(usl, xmax, bad, 0.6);
+
+    // curve
+    ctx.beginPath();
+    const steps = Math.ceil(w);
+    for (let i = 0; i <= steps; i++) {
+      const x = xmin + ((xmax - xmin) * i) / steps;
+      i === 0 ? ctx.moveTo(X(x), Y(pdf(x))) : ctx.lineTo(X(x), Y(pdf(x)));
+    }
+    ctx.strokeStyle = ink;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // baseline and ticks (one tick per σ, or every 2σ on narrow screens)
+    ctx.strokeStyle = line;
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(pad.l, base);
+    ctx.lineTo(w - pad.r, base);
+    ctx.stroke();
+
+    ctx.fillStyle = muted;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "top";
+    const stepK = w < 520 ? 2 : 1;
+    for (let k = -6; k <= 6; k += 1) {
+      if (k % stepK !== 0) continue;
+      const x = mu + k * sigma;
+      if (x < xmin - 1e-9 || x > xmax + 1e-9) continue;
+      ctx.strokeStyle = muted;
+      ctx.beginPath();
+      ctx.moveTo(X(x), base);
+      ctx.lineTo(X(x), base + 5);
+      ctx.stroke();
+      ctx.fillStyle = k === 0 ? ink : muted;
+      ctx.fillText(x.toFixed(dec), X(x), base + 8);
+    }
+    ctx.fillStyle = muted;
+    ctx.fillText("Shaft diameter (mm)", w / 2, h - 16);
+
+    // mean line
+    ctx.setLineDash([2, 4]);
+    ctx.strokeStyle = muted;
+    ctx.beginPath();
+    ctx.moveTo(X(mu), base);
+    ctx.lineTo(X(mu), Y(peak));
+    ctx.stroke();
+
+    // limit lines and labels
+    ctx.setLineDash([6, 4]);
+    ctx.strokeStyle = bad;
+    ctx.lineWidth = 1.5;
+    [[lsl, "Lower"], [usl, "Upper"]].forEach(([val, name]) => {
+      ctx.beginPath();
+      ctx.moveTo(X(val), base);
+      ctx.lineTo(X(val), pad.t - 4);
+      ctx.stroke();
+    });
+    ctx.setLineDash([]);
+    ctx.fillStyle = bad;
+    ctx.textBaseline = "bottom";
+    [[lsl, "Lower"], [usl, "Upper"]].forEach(([val, name]) => {
+      const tx = Math.min(Math.max(X(val), 40), w - 40);
+      ctx.fillText(`${name} ${val.toFixed(dec)}`, tx, pad.t - 8);
+    });
+  }
+
+  /* ---------- Router ---------- */
+
+  let currentModule = null;
+
+  function route() {
+    const hash = location.hash.replace(/^#\/?/, "") || "";
+    const index = MODULES.findIndex((m) => m.id === hash);
+    const routeId = index >= 0 ? MODULES[index].id : "home";
+
+    app.replaceChildren(index >= 0 ? modulePage(MODULES[index], index) : homePage());
+    currentModule = index >= 0 ? MODULES[index] : null;
+
+    nav.querySelectorAll("a").forEach((a) => {
+      const active = a.dataset.route === routeId;
+      a.classList.toggle("active", active);
+      if (active) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+
+    document.title =
+      (currentModule ? currentModule.title + " | " : "") + "Continuous Probability Distributions: Industry Applications";
+
+    nav.classList.remove("open");
+    navToggle.setAttribute("aria-expanded", "false");
+    window.scrollTo(0, 0);
+    app.focus({ preventScroll: true });
+
+    if (currentModule) {
+      if (currentModule.compute) runModule(currentModule);
+      else drawChart(document.getElementById(`${currentModule.id}-chart`), currentModule);
+    }
+  }
+
+  navToggle.addEventListener("click", () => {
+    const open = nav.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", String(open));
+  });
+
+  window.addEventListener("hashchange", route);
+  window.addEventListener("resize", () => {
+    if (currentModule) drawChart(document.getElementById(`${currentModule.id}-chart`), currentModule);
+  });
+  const redraw = () => {
+    if (currentModule) drawChart(document.getElementById(`${currentModule.id}-chart`), currentModule);
+  };
+  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  // Small "pop" when a button, nav link or card is clicked
+  document.addEventListener("click", (e) => {
+    const t = e.target.closest(".btn, .main-nav a, .module-card, .nav-toggle, .pager a");
+    if (!t) return;
+    t.classList.remove("pop");
+    void t.offsetWidth;
+    t.classList.add("pop");
+  });
+  document.addEventListener("animationend", (e) => {
+    if (e.animationName === "pop") e.target.classList.remove("pop");
+  });
+
+  route();
+})();
+
+</script>
+
+</body></html>
